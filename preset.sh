@@ -34,14 +34,14 @@ trap 'printf "\033[?12l\033[?25h"' EXIT
 
 ### URLs ###
 declare -A urls=(
-    ["aesthetic.jpg"]="${HOME}/.config/neofetch|https://github.com/WhoFoss/termux-preset/blob/main/assets/aesthetic.jpg"
-    ["logo.png"]="${HOME}/.config/neofetch|https://github.com/WhoFoss/termux-preset/raw/refs/heads/main/assets/logo.png"
-    ["termux.properties"]="$HOME/.termux|https://raw.githubusercontent.com/WhoFoss/termux-preset/refs/heads/main/prompt-settings/termux-configs/termux.properties"
-    [".nanorc"]="$HOME|https://raw.githubusercontent.com/WhoFoss/termux-preset/refs/heads/main/shell-config/config-files/.nanorc"
-    ["colors.properties"]="$HOME/.termux|https://raw.githubusercontent.com/WhoFoss/termux-preset/refs/heads/main/prompt-settings/termux-configs/color-schemes"
-    ["font.ttf"]="$HOME/.termux|https://raw.githubusercontent.com/WhoFoss/termux-preset/refs/heads/main/shell-config/config-files/font.ttf"
-    [".bashrc"]="$HOME|https://raw.githubusercontent.com/WhoFoss/termux-preset/refs/heads/main/prompt-settings/bash-configs/.bashrc"
-    ["bash.bashrc"]="$PREFIX/etc|https://raw.githubusercontent.com/WhoFoss/termux-preset/refs/heads/main/prompt-settings/bash-configs/bash.bashrc"
+    ["aesthetic.jpg"]="${HOME}/.config/neofetch|https://raw.githubusercontent.com/WhoFoss/termux-preset/refs/heads/main/files/neofetch/aesthetic.jpg"
+    ["logo.png"]="${HOME}/.config/neofetch|https://raw.githubusercontent.com/WhoFoss/termux-preset/refs/heads/main/files/neofetch/logo.png"
+    ["termux.properties"]="$HOME/.termux|https://raw.githubusercontent.com/WhoFoss/termux-preset/refs/heads/main/files/termux/termux.properties"
+    [".nanorc"]="$HOME|https://raw.githubusercontent.com/WhoFoss/termux-preset/refs/heads/main/files/home/.nanorc"
+    ["colors.properties"]="$HOME/.termux|https://raw.githubusercontent.com/WhoFoss/termux-preset/refs/heads/main/files/termux/colors.properties"
+    ["font.ttf"]="$HOME/.termux|https://raw.githubusercontent.com/WhoFoss/termux-preset/refs/heads/main/files/termux/font.ttf"
+    [".bashrc"]="$HOME|https://raw.githubusercontent.com/WhoFoss/termux-preset/refs/heads/main/files/home/.bashrc"
+    ["bash.bashrc"]="$PREFIX/etc|https://raw.githubusercontent.com/WhoFoss/termux-preset/refs/heads/main/files/etc/bash.bashrc"
 )
 
 ### padding adaptativo ###
