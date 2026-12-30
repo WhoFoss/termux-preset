@@ -1,66 +1,34 @@
-print_logo() {
-    local logo="
- ⠀⠀⠀⠀⠀⠀ ⠀⠀⣰⣷⣦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢹⣧⠙⢿⣦⡀⠀⠀⠀⠀⠀⠀⠀⣠⣶⣦⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⠀⠀⠙⢿⣦⡀⠀⠀⠀⢀⣾⡿⠉⣿⡄⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⠀⠀⠀⠀⠙⣿⣄⣠⣴⡿⠋⠀⠀⣿⡇⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⠀⠀⠀⠀⠀⠈⠿⠟⠉⠀⠀⠀⢀⣿⠇⠀⠀⠀⠀⠀
-⠀⠀⠀⣿⡿⠿⠿⠿⠷⣶⣾⡿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣤⣤⣴⣶⣶⡀
-⠀⠀⠀⠹⣿⡀⠀⠀⠀⠀⠀⠀⢀⡤⠖⠚⠉⠉⠉⠉⠛⠲⣄⠀⠈⠉⠉⠉⠁⣼⡟⠀
-⠀⠀⠀⠀⠹⣷⡀⠀⠀⠀⢀⡔⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠳⡄⠀⠀⢀⣼⡟⠀⠀
-⠀⠀⠀⠀⠀⢹⣷⠀⠀⢀⡎⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢹⡀⢠⣾⡏⠀⠀⠀
-⠀⢀⣠⣴⡾⠟⠋⠀⠀⣸⠀⠀⠀⣴⣒⣒⣛⣛⣛⣋⣉⣉⣉⣙⣛⣷⠀⠙⠿⣶⣤⡀
-⣾⣿⡋⠁⠀⠀⠀⠀⠀⡏⠀⠀⡄⠉⠉⠁⠀⠈⢹⢨⠃⠀⠀⠀⠀⠙⡄⠀⠀⣨⣿⠟
-⠈⠛⠿⣷⣦⣀⠀⠀⠀⡇⠀⠸⡟⠛⠿⠛⠛⠛⢻⢿⠋⠹⠟⠉⠉⠙⡇⣠⣾⠟⠁⠀
-⠀⠀⠀⢀⣽⣿⠇⠀⠀⡇⠀⠀⠳⣄⣀⠀⣀⣠⠞⠈⢷⣄⣀⣀⣠⣾⠁⢿⣧⡀⠀⠀
-⠀⢠⣴⡿⠋⠁⠀⠀⢀⡧⠄⠀⠦⣀⣈⣉⠁⠀⠠⡀⠘⡆⠠⠤⠴⢿⣄⠀⠙⣿⣦⠀
-⠀⠹⢿⣦⣤⣀⠀⢰⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠳⣤⠇⠀⠀⠀⣼⢘⣷⡿⠟⠋⠀
-⠀⠀⠀⠈⠉⣿⡇⠈⠣⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡿⠻⣿⡀⠀⠀⠀
-⠀⠀⠀⠀⢸⣿⣤⣤⣤⣤⢧⠀⢀⡆⣠⠴⠒⠋⢹⠋⠉⢹⠗⠒⠄⣷⣾⡿⠇⠀⠀⠀
-⠀⠀⠀⠀⠀⠉⠉⠉⣿⣇⣈⣆⠀⠳⠤⠀⠀⠀⠈⣇⡖⡍⠀⠠⣾⣿⡿⠇⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠛⠛⠛⢻⣷⣄⠀⠀⠀⠀⠁⠉⠀⠀⣠⣾⠟⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣉⣿⣷⠲⠤⠤⠤⣤⣶⣿⣟⠁⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⢀⣴⣶⡿⠿⠛⠛⢋⢹⡦⣄⣀⡤⢿⢉⠛⠛⠿⣷⣦⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⣿⠏⠀⠀⠀⠀⢀⠇⠈⡇⠀⠀⠀⠘⡎⣆⠀⠀⠀⢻⣧⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠈⠿⣶⣶⣶⣶⣶⣾⣶⣾⣷⣶⣶⣶⣶⣷⣾⣷⣶⣶⣾⡿"
-    # calcula a largura real, ignorando espaços em branco no fim de cada linha
-    local logo_width=0 trimmed
-    while IFS= read -r line; do
-        trimmed="${line%"${line##*[![:space:]]}"}"
-        (( ${#trimmed} > logo_width )) && logo_width=${#trimmed}
-    done <<< "$logo"
+# ==============================
+# Prompt (PS1) - Termux WhoFoss
+# ==============================
+# Define cores e ativa o prompt
+ps1_whofoss() {
+  # Protege os códigos do tput para o readline
+  _c() { printf '\001%s\002' "$(tput "$@")"; }
+  C_RST=$(_c sgr0);      C_BLD=$(_c bold)
+  C_VERM=$(_c setaf 1);  C_AZUL=$(_c setaf 27)
+  C_CINZA=$(_c setaf 245)
 
-    local term_width=${COLUMNS:-80}
-    local pad=$(( (term_width - logo_width) / 2 ))
-    (( pad < 0 )) && pad=0
-    local padding=$(printf '%*s' "$pad" '')
+  NOME="WhoFoss"
+  ((EUID == 0)) && NOME="root"
 
-    if [ -n "$(command -v lolcat)" ]; then
-        while IFS= read -r line; do
-            echo "${padding}${line}"
-        done <<< "$logo" | lolcat
-    else
-        while IFS= read -r line; do
-            echo -e "\033[1;0m${padding}${line}\033[0m"
-        done <<< "$logo"
-    fi
+  # Monta o prompt a cada comando
+  _ps1_montar() {
+    local rc=$? seta=$C_AZUL ramo info="" pasta=${PWD##*/}
+    ((EUID == 0 || rc)) && seta=$C_VERM
+    [[ $PWD == "$HOME" ]] && pasta=home
+    pasta=${pasta//[\$\`\\]/}
+    pasta=${pasta:-/}
+
+    ramo=$(git symbolic-ref --short HEAD 2>/dev/null)
+    ramo=${ramo//[\$\`\\]/}
+    [[ -n $ramo ]] && info="${C_VERM}┉(${C_CINZA}${ramo}${C_VERM})"
+
+    PS1="\n${C_VERM}╭──(${C_BLD}${C_AZUL}${NOME}${C_RST}${C_VERM})${C_AZUL}┉${C_VERM}(${C_AZUL}${pasta}${C_VERM})${info}\n"
+    PS1+="${C_VERM}╰─╼${C_BLD}${seta}❱${C_RST} "
+  }
+
+  PROMPT_COMMAND=_ps1_montar
 }
 
-if command -v neofetch &>/dev/null; then
-   neofetch --colors 1 2 3 4 5 6
-else
-    :
-fi
-
-center() {
-  termwidth=${COLUMNS:-80}
-  padding="$(printf '%0.1s' ={1..500})"
-  printf '\033[1;31m<\033[38;5;27m%*.*s\033[1;31m❪\033[1;33m%s\033[1;31m❫\033[38;5;27m%*.*s\033[1;31m>\033[0m\n' 0 "$(((termwidth-4-${#1})/2))" "$padding" "$1" 0 "$(((termwidth-3-${#1})/2))" "$padding"
-}
-
-#PS1 USER/ROOT
-if [[ ${EUID} == 0 ]] ; then   
-PS1='\[\e[31m\]╭──(\[\e[38;5;27;1m\]root\[\e[0;31m\])\[\e[38;5;27m\]┉\[\e[0;31m\][\[\e[38;5;27m\]${PWD/*\//}\[\e[0;31m\]]\n\[\e[31m\]╰─╼\[\e[91;1m\]❱\[\e[0m\] '
-else
-PS1='\[\e[31m\]╭──(\[\e[38;5;27;1m\]WhoFoss\[\e[0;31m\])\[\e[38;5;27m\]┉\[\e[0;31m\](\[\e[38;5;27m\]${PWD/*\//}\[\e[0;31m\])\n\[\e[31m\]╰─╼\[\e[38;5;27;1m\]❱\[\e[0m\] '
-fi
+ps1_whofoss
