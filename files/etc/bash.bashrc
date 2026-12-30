@@ -9,7 +9,7 @@ ps1_whofoss() {
   C_VERM=$(_c setaf 1);  C_AZUL=$(_c setaf 27)
   C_CINZA=$(_c setaf 245)
 
-  NOME="WhoFoss"
+  NOME="whofoss"
   ((EUID == 0)) && NOME="root"
 
   # Monta o prompt a cada comando
