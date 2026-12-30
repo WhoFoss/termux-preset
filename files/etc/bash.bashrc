@@ -14,11 +14,16 @@ ps1_whofoss() {
 
   # Monta o prompt a cada comando
   _ps1_montar() {
-    local rc=$? seta=$C_AZUL ramo info="" pasta=${PWD##*/}
+    local rc=$? seta=$C_AZUL ramo info="" pasta=$PWD partes
     ((EUID == 0 || rc)) && seta=$C_VERM
+
+    # Mantém só as duas últimas pastas
+    [[ $PWD == "$HOME"/* ]] && pasta="~${PWD#"$HOME"}"
     [[ $PWD == "$HOME" ]] && pasta=home
+    IFS=/ read -ra partes <<<"${pasta#/}"
+    ((${#partes[@]} > 2)) && pasta="${partes[-2]}/${partes[-1]}"
+    [[ $pasta == com.termux/files ]] && pasta=files
     pasta=${pasta//[\$\`\\]/}
-    pasta=${pasta:-/}
 
     ramo=$(git symbolic-ref --short HEAD 2>/dev/null)
     ramo=${ramo//[\$\`\\]/}
