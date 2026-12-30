@@ -23,6 +23,7 @@ ps1_whofoss() {
     IFS=/ read -ra partes <<<"${pasta#/}"
     ((${#partes[@]} > 2)) && pasta="${partes[-2]}/${partes[-1]}"
     [[ $pasta == com.termux/files ]] && pasta=files
+    [[ -n $PREFIX && $PWD == "$PREFIX" ]] && pasta=usr
     pasta=${pasta//[\$\`\\]/}
 
     ramo=$(git symbolic-ref --short HEAD 2>/dev/null)
